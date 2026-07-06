@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heroes & Role Models — B1 Speaking & Vocabulary | LBEnglishCo</title>
+<style>
+  :root{
+    --bg:#fbf6ee;
+    --paper:#ffffff;
+    --ink:#2b2438;
+    --muted:#6b6478;
+    --plum:#4a2d5f;
+    --plum-soft:#6b4a82;
+    --gold:#dca02a;
+    --gold-soft:#f6e4bd;
+    --teal:#1f8f82;
+    --teal-soft:#d6f0ec;
+    --rose:#c85a63;
+    --rose-soft:#fbe1e2;
+    --line:#e7ddcf;
+    --shadow:0 10px 30px rgba(74,45,95,.10);
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.6;
+  }
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;color:var(--plum)}
+  a{color:var(--plum)}
+  .wrap{max-width:960px;margin:0 auto;padding:0 18px}
+
+  /* HEADER */
+  header{
+    background:linear-gradient(135deg,#4a2d5f 0%,#6b4a82 55%,#8a5a86 100%);
+    color:#fff;padding:44px 0 38px;position:relative;overflow:hidden;
+  }
+  header::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;
+    background:radial-gradient(circle,rgba(220,160,42,.35),transparent 70%);}
+  header h1{color:#fff;margin:0 0 6px;font-size:2.3rem}
+  .kicker{letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;color:var(--gold-soft);font-weight:700}
+  .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+  .chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+    padding:5px 12px;border-radius:999px;font-size:.8rem;font-weight:600}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:rgba(251,246,238,.92);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .navrow{display:flex;gap:6px;overflow-x:auto;padding:10px 0}
+  .navrow a{white-space:nowrap;text-decoration:none;font-size:.82rem;font-weight:600;
+    color:var(--plum);background:var(--paper);border:1px solid var(--line);
+    padding:7px 13px;border-radius:999px;transition:.2s}
+  .navrow a:hover{background:var(--plum);color:#fff;border-color:var(--plum)}
+
+  /* SECTION */
+  section{padding:34px 0 8px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px;box-shadow:var(--shadow);margin-bottom:20px}
+  .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+  .num{flex:0 0 auto;width:38px;height:38px;border-radius:11px;background:var(--gold);
+    color:#3a2a10;display:grid;place-items:center;font-weight:800;font-family:Georgia,serif}
+  .sec-head h2{margin:0;font-size:1.5rem}
+  .lead{color:var(--muted);margin:2px 0 18px;font-size:.95rem}
+  .goal{background:var(--teal-soft);border-left:4px solid var(--teal);padding:10px 14px;
+    border-radius:8px;font-size:.9rem;margin-bottom:16px}
+  .goal b{color:var(--teal)}
+  .tnote{background:var(--gold-soft);border-left:4px solid var(--gold);padding:10px 14px;
+    border-radius:8px;font-size:.86rem;color:#6a4e17;margin:14px 0}
+  .tnote b{color:#8a6410}
+
+  /* WARM UP */
+  .prompt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .prompt{background:var(--bg);border:1px dashed var(--plum-soft);border-radius:12px;
+    padding:16px;cursor:pointer;transition:.2s}
+  .prompt:hover{background:#f3ebfa}
+  .prompt .q{font-weight:700;color:var(--plum)}
+  .prompt .hint{display:none;margin-top:8px;font-size:.85rem;color:var(--muted)}
+  .prompt.open .hint{display:block}
+  .poll{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .poll button{border:1px solid var(--line);background:var(--paper);border-radius:999px;
+    padding:8px 14px;font-size:.85rem;cursor:pointer;font-weight:600;color:var(--plum);transition:.15s}
+  .poll button.sel{background:var(--rose);color:#fff;border-color:var(--rose)}
+
+  /* VOCAB */
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+  .btn{border:none;border-radius:10px;padding:9px 16px;font-weight:700;cursor:pointer;font-size:.85rem;transition:.15s}
+  .btn-plum{background:var(--plum);color:#fff}
+  .btn-plum:hover{background:var(--plum-soft)}
+  .btn-ghost{background:var(--paper);border:1px solid var(--line);color:var(--plum)}
+  .btn-ghost:hover{background:#f3ebfa}
+  .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+  .flip{perspective:1000px;height:120px;cursor:pointer}
+  .flip-inner{position:relative;width:100%;height:100%;transition:transform .5s;
+    transform-style:preserve-3d}
+  .flip.on .flip-inner{transform:rotateY(180deg)}
+  .flip-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;
+    padding:12px;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+  .flip-front{background:var(--paper)}
+  .flip-front .word{font-weight:800;color:var(--plum);font-size:1.02rem}
+  .flip-front .pos{font-size:.72rem;color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+  .flip-back{background:var(--plum);color:#fff;transform:rotateY(180deg)}
+  .flip-back .tr{font-weight:800;font-size:1rem}
+  .flip-back .ex{font-size:.78rem;opacity:.9;margin-top:6px;font-style:italic}
+  .tapnote{font-size:.78rem;color:var(--muted);text-align:center;margin-top:4px}
+
+  /* MATCH GAME */
+  .match{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:8px}
+  .col h4{margin:0 0 8px;font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  .mitem{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:10px 12px;
+    margin-bottom:8px;cursor:pointer;font-size:.88rem;transition:.15s;font-weight:600}
+  .mitem:hover{border-color:var(--plum-soft)}
+  .mitem.pick{background:var(--gold-soft);border-color:var(--gold)}
+  .mitem.done{background:var(--teal-soft);border-color:var(--teal);color:var(--teal);cursor:default}
+  .mitem.done::after{content:" ✓";color:var(--teal)}
+  #matchMsg{font-weight:700;color:var(--teal);margin-top:6px;min-height:20px}
+
+  /* GRAMMAR */
+  .gbox{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:14px}
+  .gtitle{background:#f3ebfa;padding:12px 16px;font-weight:800;color:var(--plum);cursor:pointer;
+    display:flex;justify-content:space-between;align-items:center}
+  .gtitle .tag{font-size:.7rem;background:var(--plum);color:#fff;padding:3px 8px;border-radius:6px;font-weight:700}
+  .gbody{padding:16px;display:none}
+  .gbox.open .gbody{display:block}
+  .gbox.open .gtitle .car{transform:rotate(90deg)}
+  .car{transition:.2s;color:var(--plum-soft)}
+  .ex-good{background:var(--teal-soft);border-radius:8px;padding:8px 12px;margin:6px 0;font-size:.9rem}
+  .ex-good::before{content:"✓ ";color:var(--teal);font-weight:800}
+  table{border-collapse:collapse;width:100%;font-size:.88rem;margin:8px 0}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+  th{background:#f3ebfa;color:var(--plum)}
+
+  /* PRACTICE (fill) */
+  .fill{background:var(--bg);border-radius:10px;padding:12px 14px;margin-top:10px}
+  .fill p{margin:0 0 8px}
+  .fill input{border:1px solid var(--plum-soft);border-radius:8px;padding:5px 9px;font-size:.9rem;width:150px}
+  .fill .checkline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .fb{font-weight:700;font-size:.85rem;margin-left:6px}
+  .fb.ok{color:var(--teal)}
+  .fb.no{color:var(--rose)}
+
+  /* MISTAKES */
+  .mist{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;background:var(--paper)}
+  .mist .wrong{color:var(--rose);font-weight:600}
+  .mist .wrong::before{content:"✗ ";}
+  .mist .right{display:none;margin-top:8px;color:var(--teal);font-weight:700}
+  .mist .right::before{content:"✓ "}
+  .mist .why{display:none;margin-top:4px;font-size:.82rem;color:var(--muted)}
+  .mist.open .right,.mist.open .why{display:block}
+  .mist .rev{margin-top:8px;font-size:.78rem;color:var(--plum);cursor:pointer;font-weight:700;text-decoration:underline}
+
+  /* READING */
+  .reading{font-size:1rem;line-height:1.8}
+  .reading .g{border-bottom:2px dotted var(--gold);cursor:help;font-weight:600;position:relative}
+  .reading .g:hover::after{content:attr(data-t);position:absolute;left:0;bottom:130%;
+    background:var(--plum);color:#fff;padding:6px 10px;border-radius:8px;font-size:.78rem;
+    white-space:nowrap;z-index:5;box-shadow:var(--shadow)}
+  .quiz{margin-top:8px}
+  .qitem{margin-bottom:14px}
+  .qitem .qq{font-weight:700;margin-bottom:6px}
+  .opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--paper);
+    border-radius:9px;padding:9px 12px;margin-bottom:6px;cursor:pointer;font-size:.9rem;transition:.15s}
+  .opt:hover{border-color:var(--plum-soft)}
+  .opt.right{background:var(--teal-soft);border-color:var(--teal);color:var(--teal);font-weight:700}
+  .opt.wrong{background:var(--rose-soft);border-color:var(--rose);color:var(--rose)}
+
+  /* DISCUSSION */
+  .disc{counter-reset:d}
+  .disc li{list-style:none;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--plum);
+    border-radius:10px;padding:12px 14px 12px 46px;margin-bottom:10px;position:relative}
+  .disc li::before{counter-increment:d;content:counter(d);position:absolute;left:12px;top:12px;
+    width:24px;height:24px;background:var(--plum);color:#fff;border-radius:7px;display:grid;place-items:center;
+    font-weight:800;font-size:.8rem}
+
+  /* FRAMEWORK BUILDER */
+  .builder label{display:block;font-weight:700;color:var(--plum);font-size:.88rem;margin:12px 0 4px}
+  .builder .starter{font-size:.8rem;color:var(--muted);font-weight:400}
+  .builder input,.builder textarea{width:100%;border:1px solid var(--line);border-radius:10px;
+    padding:10px 12px;font-size:.92rem;font-family:inherit}
+  .builder textarea{min-height:56px;resize:vertical}
+  .preview{background:linear-gradient(135deg,#f3ebfa,#fdf6e8);border:1px solid var(--gold);
+    border-radius:12px;padding:18px;margin-top:16px;font-size:1.02rem;line-height:1.8;min-height:60px}
+  .preview em{color:var(--muted)}
+
+  /* PRESENT / HOMEWORK checklists */
+  .check li{list-style:none;padding:10px 12px;border:1px solid var(--line);border-radius:10px;
+    margin-bottom:8px;background:var(--paper);cursor:pointer;transition:.15s}
+  .check li:hover{background:#f3ebfa}
+  .check li.done{background:var(--teal-soft);border-color:var(--teal);text-decoration:line-through;color:var(--muted)}
+  .check li::before{content:"○  ";color:var(--plum);font-weight:800}
+  .check li.done::before{content:"● ";color:var(--teal)}
+  .timer{display:flex;gap:10px;align-items:center;margin-top:12px}
+  .timer .t{font-family:Georgia,serif;font-size:1.6rem;font-weight:800;color:var(--plum);min-width:70px}
+
+  footer{background:var(--plum);color:#eadff3;text-align:center;padding:26px 18px;margin-top:30px;font-size:.85rem}
+  footer b{color:#fff}
+  @media(max-width:560px){.match{grid-template-columns:1fr}header h1{font-size:1.8rem}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">LBEnglishCo · B1 Speaking &amp; Vocabulary</div>
+    <h1>Heroes &amp; Role Models</h1>
+    <div style="opacity:.92;max-width:560px">Who do you look up to — and what makes someone worth admiring? A lesson about real heroes, family, kindness and the qualities that inspire us.</div>
+    <div class="meta">
+      <span class="chip">👤 For: Belinay</span>
+      <span class="chip">📚 Level: B1</span>
+      <span class="chip">⏱ ~60–75 min</span>
+      <span class="chip">🎙 Speaking-first</span>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="wrap navrow">
+    <a href="#warmup">Warm-up</a>
+    <a href="#vocab">Vocabulary</a>
+    <a href="#grammar">Grammar</a>
+    <a href="#mistakes">Common Mistakes</a>
+    <a href="#reading">Reading</a>
+    <a href="#discuss">Discussion</a>
+    <a href="#present">Presentation</a>
+    <a href="#framework">My Role Model</a>
+    <a href="#homework">Homework</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- WARM UP -->
+<section id="warmup">
+  <div class="card">
+    <div class="sec-head"><div class="num">1</div><h2>Warm-up · Let's think</h2></div>
+    <p class="lead">Speak first — don't worry about mistakes yet. Tap each card to see a helpful phrase.</p>
+    <div class="goal"><b>Talk about it:</b> There are no right answers here. Say what you really think in full sentences.</div>
+    <div class="prompt-grid">
+      <div class="prompt"><div class="q">Who is the first "hero" you think of? Why?</div><div class="hint">💬 <i>"The first person I think of is… because…"</i></div></div>
+      <div class="prompt"><div class="q">Is a hero the same as a role model?</div><div class="hint">💬 <i>"I think they are different because a hero…, but a role model…"</i></div></div>
+      <div class="prompt"><div class="q">Can an ordinary person be a hero?</div><div class="hint">💬 <i>"Yes / No, because in my opinion…"</i></div></div>
+      <div class="prompt"><div class="q">What quality do you admire most in a person?</div><div class="hint">💬 <i>"The quality I admire most is… (kindness / courage / honesty…)"</i></div></div>
+    </div>
+    <p class="lead" style="margin-top:18px">Quick poll — which type of role model matters most to <b>you</b>? (Tap one and explain why.)</p>
+    <div class="poll" id="poll">
+      <button>A family member</button>
+      <button>A famous person</button>
+      <button>A teacher or coach</button>
+      <button>A kind stranger</button>
+    </div>
+    <div class="tnote"><b>Teacher note:</b> Elicit 2–3 answers per prompt before moving on. Push for "because…" every time to build speaking length.</div>
+  </div>
+</section>
+
+<!-- VOCABULARY -->
+<section id="vocab">
+  <div class="card">
+    <div class="sec-head"><div class="num">2</div><h2>Vocabulary · 25 key words</h2></div>
+    <p class="lead">Tap a card to flip it and see the Turkish meaning + an example.</p>
+    <div class="toolbar">
+      <button class="btn btn-plum" onclick="flipAll(true)">Show all Turkish</button>
+      <button class="btn btn-ghost" onclick="flipAll(false)">Hide all</button>
+    </div>
+    <div class="vgrid" id="vgrid"></div>
+    <p class="tapnote">Tip: cover the Turkish side and test yourself before the matching game below.</p>
+
+    <h3 style="margin-top:26px">Matching game 🎯</h3>
+    <p class="lead">Tap an English word, then tap its Turkish meaning. Get all 10 correct!</p>
+    <div class="match">
+      <div class="col"><h4>English</h4><div id="mEng"></div></div>
+      <div class="col"><h4>Türkçe</h4><div id="mTr"></div></div>
+    </div>
+    <div id="matchMsg"></div>
+  </div>
+</section>
+
+<!-- GRAMMAR -->
+<section id="grammar">
+  <div class="card">
+    <div class="sec-head"><div class="num">3</div><h2>Grammar in use</h2></div>
+    <p class="lead">Five structures you need to describe a role model. Tap each to open it.</p>
+    <div class="goal"><b>Big idea:</b> We <b>define</b> people (relative clauses), tell their <b>life story</b> (past simple), praise their <b>achievements</b> (present perfect), <b>describe them</b> (adjectives) and say what a role model <b>should</b> do.</div>
+
+    <div class="gbox">
+      <div class="gtitle">1 · Relative clauses — "someone who…" <span style="display:flex;gap:8px;align-items:center"><span class="tag">defining</span><span class="car">▶</span></span></div>
+      <div class="gbody">
+        <p>Use <b>who</b> for people, <b>that/which</b> for things, <b>where</b> for places.</p>
+        <div class="ex-good">A role model is <b>someone who</b> inspires other people.</div>
+        <div class="ex-good">A hero is a person <b>who</b> helps others, even in danger.</div>
+        <div class="ex-good">She's the teacher <b>who</b> encouraged me to keep trying.</div>
+        <div class="fill">
+          <p>Complete with <b>who</b> and the correct verb:</p>
+          <div class="checkline">A role model is someone <input data-a="who"> <input data-a="respects|helps|inspires"> other people.
+            <button class="btn btn-ghost" onclick="checkFill(this)">Check</button><span class="fb"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gbox">
+      <div class="gtitle">2 · Past simple — telling a life story <span style="display:flex;gap:8px;align-items:center"><span class="tag">finished past</span><span class="car">▶</span></span></div>
+      <div class="gbody">
+        <p>Use the past simple for <b>finished actions</b> at a known time. Watch out for irregular verbs.</p>
+        <div class="ex-good">She <b>was born</b> in 1997. She <b>grew up</b> in a small town.</div>
+        <div class="ex-good">He <b>started</b> a charity when he <b>was</b> only fourteen.</div>
+        <table><tr><th>Base</th><th>Past</th><th>Base</th><th>Past</th></tr>
+          <tr><td>be</td><td>was / were</td><td>give</td><td>gave</td></tr>
+          <tr><td>grow up</td><td>grew up</td><td>win</td><td>won</td></tr>
+          <tr><td>begin</td><td>began</td><td>become</td><td>became</td></tr></table>
+        <div class="fill">
+          <p>Put the verb in the past simple:</p>
+          <div class="checkline">Malala <input data-a="was"> born in Pakistan and she <input data-a="grew"> up there.
+            <button class="btn btn-ghost" onclick="checkFill(this)">Check</button><span class="fb"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gbox">
+      <div class="gtitle">3 · Present perfect — achievements <span style="display:flex;gap:8px;align-items:center"><span class="tag">result now</span><span class="car">▶</span></span></div>
+      <div class="gbody">
+        <p>Use <b>have/has + past participle (V3)</b> when the <b>time is not important</b> — we care about the result / experience.</p>
+        <div class="ex-good">She <b>has won</b> many prizes. (We don't say when — the result matters.)</div>
+        <div class="ex-good">He <b>has helped</b> thousands of children. She <b>has become</b> famous.</div>
+        <table><tr><th>Achievement verb</th><th>Present perfect</th></tr>
+          <tr><td>win → won</td><td>has won</td></tr>
+          <tr><td>write → written</td><td>has written</td></tr>
+          <tr><td>achieve → achieved</td><td>has achieved</td></tr>
+          <tr><td>become → become</td><td>has become</td></tr></table>
+        <div class="fill">
+          <p>Complete (present perfect):</p>
+          <div class="checkline">My grandmother <input data-a="has"> <input data-a="taught|shown|given"> me so much.
+            <button class="btn btn-ghost" onclick="checkFill(this)">Check</button><span class="fb"></span></div>
+        </div>
+        <div class="tnote"><b>Careful:</b> "She <u>has won</u> a prize <b>in 2014</b>" ✗ → with a finished time use past simple: "She <u>won</u> a prize in 2014." ✓</div>
+      </div>
+    </div>
+
+    <div class="gbox">
+      <div class="gtitle">4 · Adjectives of character <span style="display:flex;gap:8px;align-items:center"><span class="tag">describing</span><span class="car">▶</span></span></div>
+      <div class="gbody">
+        <p>Remember: adjective goes <b>before the noun</b> or <b>after "be"</b>.</p>
+        <div class="ex-good">She is a <b>brave, generous</b> woman. → He is <b>honest and humble</b>.</div>
+        <table><tr><th>+ Positive</th><th>Meaning</th></tr>
+          <tr><td>brave</td><td>cesur</td></tr><tr><td>generous</td><td>cömert</td></tr>
+          <tr><td>humble</td><td>alçakgönüllü</td></tr><tr><td>determined</td><td>kararlı</td></tr>
+          <tr><td>selfless</td><td>özverili</td></tr><tr><td>loyal</td><td>sadık</td></tr></table>
+        <div class="fill">
+          <p>Choose one adjective and finish the sentence (type any correct word):</p>
+          <div class="checkline">A good role model is <input data-a="brave|generous|humble|honest|kind|patient|loyal|determined|selfless|hardworking|supportive"> and <input data-a="brave|generous|humble|honest|kind|patient|loyal|determined|selfless|hardworking|supportive">.
+            <button class="btn btn-ghost" onclick="checkFill(this)">Check</button><span class="fb"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gbox">
+      <div class="gtitle">5 · should / shouldn't — role-model behaviour <span style="display:flex;gap:8px;align-items:center"><span class="tag">advice</span><span class="car">▶</span></span></div>
+      <div class="gbody">
+        <p>Use <b>should / shouldn't + base verb</b> to say what is right or wrong behaviour.</p>
+        <div class="ex-good">A role model <b>should</b> set a good example.</div>
+        <div class="ex-good">A role model <b>shouldn't</b> be arrogant or give up easily.</div>
+        <div class="fill">
+          <p>Complete with <b>should</b> or <b>shouldn't</b>:</p>
+          <div class="checkline">A good role model <input data-a="should"> respect others, and they <input data-a="shouldn't|should not"> lie.
+            <button class="btn btn-ghost" onclick="checkFill(this)">Check</button><span class="fb"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISTAKES -->
+<section id="mistakes">
+  <div class="card">
+    <div class="sec-head"><div class="num">4</div><h2>Turkish → English · Fix the mistake</h2></div>
+    <p class="lead">These are common mistakes Turkish speakers make with this topic. Read the wrong sentence, guess the fix, then tap <b>"Show correction"</b>.</p>
+    <div id="mistWrap"></div>
+    <div class="tnote"><b>Teacher note:</b> Ask Belinay to correct each sentence <i>aloud</i> before revealing. The trickiest for Turkish L1: article <b>a/an</b>, third-person <b>-s</b>, and <b>admire / look up to</b> prepositions.</div>
+  </div>
+</section>
+
+<!-- READING -->
+<section id="reading">
+  <div class="card">
+    <div class="sec-head"><div class="num">5</div><h2>Reading · An inspiring young person</h2></div>
+    <p class="lead">Read about Malala. Hover the <span style="border-bottom:2px dotted var(--gold);font-weight:600">gold words</span> to see the meaning. Then answer the questions.</p>
+    <div class="goal"><b>While you read:</b> underline every <b>past simple</b> verb (life story) and circle every <b>present perfect</b> verb (achievements).</div>
+    <div class="reading">
+      <p><b>Malala Yousafzai — the girl who would not stay silent</b></p>
+      <p>Malala Yousafzai <b>was born</b> in 1997 in Pakistan. As a young girl, she loved school and dreamed of becoming a doctor. But when armed groups took control of her area, they said that girls <span class="g" data-t="izin verilmeyen / yasak">were not allowed</span> to study. Malala thought this was unfair, so she <b>began</b> to speak out. She wrote a blog and gave interviews about the <span class="g" data-t="hak / right">right</span> of every girl to go to school.</p>
+      <p>In 2012, this <span class="g" data-t="cesaret / courage">courage</span> almost cost her life: she was attacked on her school bus. She survived, and instead of staying quiet, she became even louder. Since then, Malala <b>has travelled</b> around the world, <b>has met</b> world leaders, and <b>has written</b> a best-selling book about her life.</p>
+      <p>In 2014 she <b>won</b> the Nobel Peace Prize — the youngest person ever to receive it. Today she still <span class="g" data-t="mücadele etmek / campaign">campaigns</span> for education. Malala is a role model <span class="g" data-t="olan / ki o">who</span> shows that one <span class="g" data-t="özverili / selfless">selfless</span> teenager can <span class="g" data-t="fark yaratmak">make a difference</span> in millions of lives.</p>
+    </div>
+
+    <h3 style="margin-top:22px">Check your understanding</h3>
+    <div class="quiz" id="readQuiz"></div>
+  </div>
+</section>
+
+<!-- DISCUSSION -->
+<section id="discuss">
+  <div class="card">
+    <div class="sec-head"><div class="num">6</div><h2>Discussion · Say what you think</h2></div>
+    <p class="lead">Answer in full sentences. Try to use the target grammar and at least 3 new words.</p>
+    <ul class="disc">
+      <li>Malala is a role model <b>who</b>… — finish the sentence in your own words.</li>
+      <li>What is the difference between someone who is <b>famous</b> and someone who is a real <b>role model</b>?</li>
+      <li>Can celebrities be good role models? When are they good examples — and when are they bad ones?</li>
+      <li>Think of a family member. What have they <b>achieved</b>? (Use the present perfect.)</li>
+      <li>Describe a small act of <b>everyday kindness</b> you have seen recently.</li>
+      <li>Complete: "A good role model <b>should</b>… and <b>shouldn't</b>…"</li>
+      <li>Do you think <b>you</b> could be a role model for someone younger? How?</li>
+    </ul>
+    <div class="tnote"><b>Teacher note:</b> Q4–Q7 are the personal-but-safe ones. If Belinay hesitates on the family question, offer a "public" alternative (a coach, an author, an athlete she admires).</div>
+  </div>
+</section>
+
+<!-- PRESENTATION -->
+<section id="present">
+  <div class="card">
+    <div class="sec-head"><div class="num">7</div><h2>Mini presentation · "My Role Model"</h2></div>
+    <p class="lead">Prepare a short talk (about 1 minute). Speak — don't read word for word.</p>
+    <div class="goal"><b>Your mission:</b> Talk for ~60 seconds about a role model. Use <b>at least</b>: 1 relative clause, 1 past simple sentence, 1 present perfect achievement, 2 character adjectives, and 1 <i>should/shouldn't</i> sentence.</div>
+    <p style="font-weight:700;color:var(--plum)">Prep checklist — tap each when it's ready:</p>
+    <ul class="check" id="presCheck">
+      <li>I chose my role model (and can say who they are).</li>
+      <li>I have one "who…" sentence to define them.</li>
+      <li>I have one past simple fact about their life.</li>
+      <li>I have one present perfect achievement.</li>
+      <li>I picked two character adjectives.</li>
+      <li>I finished a "should / shouldn't" sentence.</li>
+      <li>I can say <i>why</i> I look up to them.</li>
+    </ul>
+    <p style="font-weight:700;color:var(--plum);margin-top:8px">Practice timer (aim for 45–70 seconds):</p>
+    <div class="timer">
+      <span class="t" id="tDisp">0:00</span>
+      <button class="btn btn-plum" onclick="startT()">Start</button>
+      <button class="btn btn-ghost" onclick="stopT()">Stop</button>
+      <button class="btn btn-ghost" onclick="resetT()">Reset</button>
+    </div>
+  </div>
+</section>
+
+<!-- FRAMEWORK -->
+<section id="framework">
+  <div class="card">
+    <div class="sec-head"><div class="num">8</div><h2>Framework · Build your description</h2></div>
+    <p class="lead">Fill in the boxes. Your paragraph builds itself below — read it aloud to practise.</p>
+    <div class="builder">
+      <label>1. Who is your role model? <span class="starter">(name + relationship, e.g. "my grandmother", "the author J.K. Rowling")</span></label>
+      <input id="f_who" oninput="buildPreview()" placeholder="my grandmother, Ayşe">
+
+      <label>2. Define them with "who…" <span class="starter">A role model is someone who…</span></label>
+      <input id="f_rel" oninput="buildPreview()" placeholder="always helps other people without asking for anything">
+
+      <label>3. A past-simple fact from their life <span class="starter">When they were young / years ago, they…</span></label>
+      <input id="f_past" oninput="buildPreview()" placeholder="grew up in a small village and worked very hard">
+
+      <label>4. A present-perfect achievement <span class="starter">They have…</span></label>
+      <input id="f_perf" oninput="buildPreview()" placeholder="raised five children and has never given up">
+
+      <label>5. Two character adjectives</label>
+      <input id="f_adj" oninput="buildPreview()" placeholder="generous and patient">
+
+      <label>6. A should / shouldn't sentence</label>
+      <input id="f_should" oninput="buildPreview()" placeholder="A good role model should stay kind and shouldn't be selfish">
+
+      <label>7. Why do you look up to them?</label>
+      <input id="f_why" oninput="buildPreview()" placeholder="she taught me to be strong and never give up">
+    </div>
+    <div class="preview" id="preview"><em>Your description will appear here as you type…</em></div>
+    <div class="toolbar" style="margin-top:12px"><button class="btn btn-ghost" onclick="window.print()">🖨 Print / Save my description</button></div>
+  </div>
+</section>
+
+<!-- HOMEWORK -->
+<section id="homework">
+  <div class="card">
+    <div class="sec-head"><div class="num">9</div><h2>Homework</h2></div>
+    <p class="lead">Tap a task to mark it done. Bring your work to the next lesson!</p>
+    <ul class="check" id="hwCheck">
+      <li><b>Vocabulary (write):</b> Choose 8 new words and write one true sentence for each about a person you admire.</li>
+      <li><b>Writing (80–100 words):</b> Describe your role model. Use the framework: 1 "who…" clause, 2 past-simple facts, 1 present-perfect achievement, 3 character adjectives, 1 "should/shouldn't" sentence.</li>
+      <li><b>Grammar:</b> Write 3 sentences with the present perfect (achievements) and 3 with the past simple (life story) about the same person.</li>
+      <li><b>Speaking (optional):</b> Record your 1-minute "My Role Model" talk on your phone and listen back once. What would you improve?</li>
+      <li><b>Everyday kindness challenge:</b> Do one small kind thing this week and write 2 sentences about it in English.</li>
+    </ul>
+    <div class="tnote"><b>Teacher note:</b> The writing task feeds directly into a later IELTS-style "describe a person you admire" speaking prompt — keep the paragraphs for reuse.</div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <b>LBEnglishCo</b> · Heroes &amp; Role Models · B1 Speaking &amp; Vocabulary<br>
+  Prepared for Belinay · Speaking-first · I DO → WE DO → YOU DO
+</footer>
+
+<script>
+/* ---------- VOCAB DATA (25 items) ---------- */
+const vocab=[
+ {w:"role model",p:"noun",t:"örnek alınan kişi, rol model",e:"My sister is my role model."},
+ {w:"hero",p:"noun",t:"kahraman",e:"A hero helps others in danger."},
+ {w:"to admire",p:"verb",t:"hayran olmak, takdir etmek",e:"I admire my grandmother."},
+ {w:"to look up to",p:"phrase",t:"birini örnek almak, saygı duymak",e:"I look up to my coach."},
+ {w:"inspiring",p:"adj",t:"ilham verici",e:"Her story is really inspiring."},
+ {w:"brave",p:"adj",t:"cesur",e:"He was brave and never ran away."},
+ {w:"courage",p:"noun",t:"cesaret",e:"It takes courage to speak up."},
+ {w:"kindness",p:"noun",t:"nezaket, iyilik",e:"Small acts of kindness matter."},
+ {w:"generous",p:"adj",t:"cömert",e:"She is generous with her time."},
+ {w:"humble",p:"adj",t:"alçakgönüllü, mütevazı",e:"He is famous but humble."},
+ {w:"determined",p:"adj",t:"kararlı, azimli",e:"She is determined to succeed."},
+ {w:"determination",p:"noun",t:"kararlılık, azim",e:"His determination inspires me."},
+ {w:"honest",p:"adj",t:"dürüst",e:"An honest person tells the truth."},
+ {w:"hardworking",p:"adj",t:"çalışkan",e:"My dad is very hardworking."},
+ {w:"selfless",p:"adj",t:"özverili, fedakâr",e:"A selfless act helps others, not you."},
+ {w:"to achieve",p:"verb",t:"başarmak, elde etmek",e:"You can achieve your dreams."},
+ {w:"achievement",p:"noun",t:"başarı",e:"Winning was a huge achievement."},
+ {w:"to overcome",p:"verb",t:"üstesinden gelmek",e:"She overcame many problems."},
+ {w:"to make a difference",p:"phrase",t:"fark yaratmak",e:"One person can make a difference."},
+ {w:"to set an example",p:"phrase",t:"örnek olmak",e:"Parents should set an example."},
+ {w:"patient",p:"adj",t:"sabırlı",e:"A good teacher is patient."},
+ {w:"loyal",p:"adj",t:"sadık, vefalı",e:"A loyal friend never leaves you."},
+ {w:"supportive",p:"adj",t:"destekleyici",e:"My family is very supportive."},
+ {w:"to encourage",p:"verb",t:"cesaretlendirmek, teşvik etmek",e:"She encouraged me to try again."},
+ {w:"everyday kindness",p:"phrase",t:"günlük iyilikler, gündelik nezaket",e:"Everyday kindness changes a day."}
+];
+const vg=document.getElementById('vgrid');
+vocab.forEach(v=>{
+ const d=document.createElement('div');d.className='flip';
+ d.innerHTML=`<div class="flip-inner">
+   <div class="flip-face flip-front"><div class="pos">${v.p}</div><div class="word">${v.w}</div></div>
+   <div class="flip-face flip-back"><div class="tr">${v.t}</div><div class="ex">"${v.e}"</div></div></div>`;
+ d.onclick=()=>d.classList.toggle('on');
+ vg.appendChild(d);
+});
+function flipAll(on){document.querySelectorAll('.flip').forEach(f=>f.classList.toggle('on',on));}
+
+/* ---------- WARM-UP ---------- */
+document.querySelectorAll('.prompt').forEach(p=>p.onclick=()=>p.classList.toggle('open'));
+document.querySelectorAll('#poll button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('#poll button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');});
+
+/* ---------- MATCHING GAME (subset of 10) ---------- */
+const pairs=[
+ ["to admire","hayran olmak"],["brave","cesur"],["generous","cömert"],
+ ["humble","alçakgönüllü"],["achievement","başarı"],["to overcome","üstesinden gelmek"],
+ ["loyal","sadık"],["selfless","özverili"],["to encourage","teşvik etmek"],["kindness","iyilik"]
+];
+function shuffle(a){return a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);}
+const engC=document.getElementById('mEng'),trC=document.getElementById('mTr');
+let pick=null,done=0;
+shuffle(pairs).forEach((p,i)=>{const e=document.createElement('div');e.className='mitem';e.textContent=p[0];e.dataset.k=p[0];e.dataset.side='e';engC.appendChild(e);});
+shuffle(pairs).forEach((p,i)=>{const e=document.createElement('div');e.className='mitem';e.textContent=p[1];e.dataset.k=p[0];e.dataset.side='t';trC.appendChild(e);});
+document.querySelectorAll('.mitem').forEach(el=>el.onclick=()=>{
+ if(el.classList.contains('done'))return;
+ if(!pick){pick=el;el.classList.add('pick');return;}
+ if(pick===el){el.classList.remove('pick');pick=null;return;}
+ if(pick.dataset.side===el.dataset.side){pick.classList.remove('pick');pick=el;el.classList.add('pick');return;}
+ if(pick.dataset.k===el.dataset.k){
+   pick.classList.remove('pick');pick.classList.add('done');el.classList.add('done');pick=null;done++;
+   const m=document.getElementById('matchMsg');
+   m.textContent=done===pairs.length?"🎉 Perfect! All 10 matched. Well done, Belinay!":`✓ Matched! ${done}/${pairs.length}`;
+ }else{
+   const bad=el;bad.style.borderColor='#c85a63';pick.style.borderColor='#c85a63';
+   const p2=pick;setTimeout(()=>{p2.classList.remove('pick');p2.style.borderColor='';bad.style.borderColor='';},450);pick=null;
+   document.getElementById('matchMsg').textContent="Not a match — try again!";
+   document.getElementById('matchMsg').style.color='#c85a63';
+   setTimeout(()=>document.getElementById('matchMsg').style.color='',600);
+ }
+});
+
+/* ---------- GRAMMAR accordions + fill check ---------- */
+document.querySelectorAll('.gtitle').forEach(t=>t.onclick=()=>t.parentElement.classList.toggle('open'));
+document.querySelector('.gbox').classList.add('open');
+function checkFill(btn){
+ const line=btn.closest('.checkline');const inputs=line.querySelectorAll('input');
+ const fb=line.querySelector('.fb');let ok=true;
+ inputs.forEach(inp=>{
+   const ans=inp.dataset.a.toLowerCase().split('|').map(s=>s.trim());
+   const val=inp.value.toLowerCase().trim().replace(/[.,!]/g,'');
+   if(ans.includes(val)){inp.style.borderColor='#1f8f82';inp.style.background='#d6f0ec';}
+   else{inp.style.borderColor='#c85a63';inp.style.background='#fbe1e2';ok=false;}
+ });
+ fb.textContent=ok?"Correct! ✓":"Check the red boxes";
+ fb.className='fb '+(ok?'ok':'no');
+}
+
+/* ---------- MISTAKES ---------- */
+const mistakes=[
+ {wr:"He is very success in his life.",ri:"He is very successful in his life.",why:"'success' is a noun; after 'is very' we need the adjective 'successful' (başarılı)."},
+ {wr:"She make a difference every day.",ri:"She makes a difference every day.",why:"Third person singular (she/he) needs the -s: makes."},
+ {wr:"I admire to my father.",ri:"I admire my father.",why:"'admire' takes no preposition. Turkish 'hayran olmak' uses -e/-a, so we wrongly add 'to'."},
+ {wr:"I look up my grandmother.",ri:"I look up to my grandmother.",why:"The phrasal verb is 'look up TO someone' — don't drop the 'to'."},
+ {wr:"He is very kind person.",ri:"He is a very kind person.",why:"Singular countable noun needs 'a/an'. Turkish has no 'a', so we forget it."},
+ {wr:"She is my role model since 5 years.",ri:"She has been my role model for 5 years.",why:"Use 'for' + a period of time (not 'since'), and present perfect for a state up to now."},
+ {wr:"She has won the prize in 2014.",ri:"She won the prize in 2014.",why:"With a finished time ('in 2014') use the past simple, not the present perfect."},
+ {wr:"He is someone who help people.",ri:"He is someone who helps people.",why:"In 'someone who + verb', the verb agrees with the singular person: helps."}
+];
+const mw=document.getElementById('mistWrap');
+mistakes.forEach(m=>{const d=document.createElement('div');d.className='mist';
+ d.innerHTML=`<div class="wrong">${m.wr}</div><div class="rev">Show correction ▾</div>
+   <div class="right">${m.ri}</div><div class="why">💡 ${m.why}</div>`;
+ d.querySelector('.rev').onclick=()=>{d.classList.toggle('open');
+   d.querySelector('.rev').textContent=d.classList.contains('open')?"Hide correction ▴":"Show correction ▾";};
+ mw.appendChild(d);
+});
+
+/* ---------- READING QUIZ ---------- */
+const rq=[
+ {q:"Where was Malala born?",o:["In India","In Pakistan","In England"],a:1},
+ {q:"Why did she start to speak out?",o:["She wanted to be famous","Girls were not allowed to study","She lost her school"],a:1},
+ {q:"Which sentence is an ACHIEVEMENT (present perfect)?",o:["She was born in 1997","She has written a best-selling book","She loved school"],a:1},
+ {q:"What does 'make a difference' mean here?",o:["to change something for the better","to be different from others","to make a mistake"],a:0}
+];
+const rqW=document.getElementById('readQuiz');
+rq.forEach((item,i)=>{const d=document.createElement('div');d.className='qitem';
+ let html=`<div class="qq">${i+1}. ${item.q}</div>`;
+ item.o.forEach((o,j)=>html+=`<button class="opt" data-i="${i}" data-j="${j}">${o}</button>`);
+ d.innerHTML=html;rqW.appendChild(d);
+});
+rqW.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+ const i=+b.dataset.i,j=+b.dataset.j;const grp=b.parentElement.querySelectorAll('.opt');
+ grp.forEach(x=>x.style.pointerEvents='none');
+ if(j===rq[i].a){b.classList.add('right');}
+ else{b.classList.add('wrong');grp[rq[i].a].classList.add('right');}
+});
+
+/* ---------- CHECKLISTS ---------- */
+document.querySelectorAll('#presCheck li,#hwCheck li').forEach(li=>li.onclick=()=>li.classList.toggle('done'));
+
+/* ---------- TIMER ---------- */
+let ti=null,sec=0;
+function fmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,'0');}
+function startT(){if(ti)return;ti=setInterval(()=>{sec++;const d=document.getElementById('tDisp');
+ d.textContent=fmt(sec);d.style.color=sec>70?'#c85a63':(sec>=45?'#1f8f82':'#4a2d5f');},1000);}
+function stopT(){clearInterval(ti);ti=null;}
+function resetT(){stopT();sec=0;document.getElementById('tDisp').textContent="0:00";document.getElementById('tDisp').style.color='#4a2d5f';}
+
+/* ---------- FRAMEWORK BUILDER ---------- */
+function val(id){return document.getElementById(id).value.trim();}
+function buildPreview(){
+ const who=val('f_who'),rel=val('f_rel'),past=val('f_past'),perf=val('f_perf'),
+       adj=val('f_adj'),should=val('f_should'),why=val('f_why');
+ if(!who&&!rel&&!past&&!perf&&!adj&&!should&&!why){
+   document.getElementById('preview').innerHTML='<em>Your description will appear here as you type…</em>';return;}
+ let s="";
+ if(who) s+=`My role model is <b>${who}</b>. `;
+ if(rel) s+=`${who?"They are":"A role model is"} someone <b>who</b> ${rel}. `;
+ if(past) s+=`Years ago, ${past.charAt(0).toLowerCase()+past.slice(1)}. `;
+ if(perf) s+=`They <b>have</b> ${perf.replace(/^(has |have )/i,'')}. `;
+ if(adj) s+=`They are <b>${adj}</b>. `;
+ if(should) s+=`${should.charAt(0).toUpperCase()+should.slice(1)}. `;
+ if(why) s+=`I look up to them because ${why.charAt(0).toLowerCase()+why.slice(1)}.`;
+ document.getElementById('preview').innerHTML=s;
+}
+</script>
+</body>
+</html>
